@@ -7,13 +7,21 @@ container.style.width = containerSize + "px";
 container.style.height = containerSize + "px";
 container.style.display = "flex";
 container.style.margin = "10px";
+container.style.justifyContent = "space-evenly"; // ? doesn't work
 
 // Button to change the matrix size
 let promptedSize = 16;
+let correctPromptedSize = promptedSize;
 const button = document.querySelector(".matrixSizeButton");
 button.addEventListener("click", () => {
-     promptedSize = prompt("Matrix size", "16");
-    matrix(promptedSize);
+     promptedSize = prompt("Matrix size, (max 100)", "16");
+
+     if( 0 > Number(promptedSize) || Number(promptedSize) > 100) {
+        alert("Write a number within the range 0 - 100")} else {
+            correctPromptedSize = promptedSize;
+            matrix(correctPromptedSize);
+        };
+
 }
 )
 // Button to clear the matrix
@@ -21,7 +29,21 @@ button.addEventListener("click", () => {
 const clearButton = document.querySelector(".clearButton");
 clearButton.addEventListener("click", () => {
     container.innerHTML = "";
-    matrix(promptedSize);
+    matrix(correctPromptedSize);
+}
+)
+
+let fill = "black";
+
+const colorButton = document.querySelector(".colorButton");
+colorButton.addEventListener("click", () => {
+    fill = "color";   
+}
+)
+
+const blackButton = document.querySelector(".blackButton");
+blackButton.addEventListener("click", () => {
+    fill = "black";   
 }
 )
 
@@ -52,7 +74,11 @@ function matrix(size) {
 
             // Event Listener
             rows[i][j].addEventListener("mouseover", (item) => {
+                if(fill == "color") {
                 item.target.style.backgroundColor = rndRGB();
+                } else {
+                    item.target.style.backgroundColor = "black"};
+
                 item.target.style.opacity = opacityIncrease();
             }
             )
