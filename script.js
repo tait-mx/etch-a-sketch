@@ -44,14 +44,28 @@ function matrix(size) {
             rows[i][j].style.border = "1px solid white";
 
             // Event Listener
-            rows[i][j].addEventListener("mouseover", (item) => item.target.style.backgroundColor = "black");
+            rows[i][j].addEventListener("mouseover", (item) => {
+                item.target.style.backgroundColor = rndRGB();
+            rndRGB();
+            }
+            )
 
-            cols[i].appendChild(rows[i][j]) // puts the rows under the column parent
+            cols[i].appendChild(rows[i][j]);// puts the rows under the column parent
         }
 
         container.appendChild(cols[i]);  // puts the columns inside de container parent
     }
 }
+
+// Change color randomly
+
+function rndRGB() {
+    let r = Math.floor(Math.random()*255);
+    let g = Math.floor(Math.random()*255);
+    let b = Math.floor(Math.random()*255);
+    let rgb = `rgb(${r},${g},${b})`
+return rgb
+};
 
 
 matrix(8);
