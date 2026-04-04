@@ -11,15 +11,15 @@ container.style.justifyContent = "space-evenly"; // ? doesn't work
 
 // Button to change the matrix size
 let promptedSize = 16;
-let correctPromptedSize = promptedSize;
+let correctPromptedSize = promptedSize;  // in case the promted number is not valid the previous valid number remains
 const button = document.querySelector(".matrixSizeButton");
 button.addEventListener("click", () => {
      promptedSize = prompt("Matrix size, (max 100)", "16");
 
-     if( 0 > Number(promptedSize) || Number(promptedSize) > 100) {
+     if( 0 > Number(promptedSize) || Number(promptedSize) > 100) {  // accepts only numbers between 0 and 100
         alert("Write a number within the range 0 - 100")} else {
             correctPromptedSize = promptedSize;
-            matrix(correctPromptedSize);
+            matrix(correctPromptedSize); // in case the promted number is not valid the previous valid number remains
         };
 
 }
@@ -29,18 +29,20 @@ button.addEventListener("click", () => {
 const clearButton = document.querySelector(".clearButton");
 clearButton.addEventListener("click", () => {
     container.innerHTML = "";
-    matrix(correctPromptedSize);
+    matrix(correctPromptedSize); // in case the promted number is not valid the previous valid number remains
 }
 )
 
 let fill = "black";
 
+// Button for colored pixel
 const colorButton = document.querySelector(".colorButton");
 colorButton.addEventListener("click", () => {
     fill = "color";   
 }
 )
 
+// Button for black pixel
 const blackButton = document.querySelector(".blackButton");
 blackButton.addEventListener("click", () => {
     fill = "black";   
@@ -49,7 +51,6 @@ blackButton.addEventListener("click", () => {
 
 
 //Function creates matrix
-
 
 function matrix(size) {
     container.innerHTML = ""; // Erase the container so a new matrix can be created from a blank space
@@ -75,9 +76,9 @@ function matrix(size) {
             // Event Listener
             rows[i][j].addEventListener("mouseover", (item) => {
                 if(fill == "color") {
-                item.target.style.backgroundColor = rndRGB();
+                item.target.style.backgroundColor = rndRGB();   // In case the color button is pressed
                 } else {
-                    item.target.style.backgroundColor = "black"};
+                    item.target.style.backgroundColor = "black"}; // In case the black button is pressed (default)
 
                 item.target.style.opacity = opacityIncrease();
             }
@@ -100,7 +101,7 @@ function rndRGB() {
     return rgb
 };
 
-
+// Change opacity by increments of 10% from 0 to 1 and starts over
 let opacityVal = 0;
 function opacityIncrease() {
     opacity = (((opacityVal++) % 11) / 10);
@@ -110,7 +111,7 @@ function opacityIncrease() {
 
 
 
-matrix(16);
+matrix(16);  // initialize matrix
 
 
 
