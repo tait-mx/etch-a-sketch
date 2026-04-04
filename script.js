@@ -12,9 +12,16 @@ container.style.margin = "10px";
 
 const button = document.querySelector(".matrixSizeButton");
 button.addEventListener("click", () => {
-    console.log("click");
-    let promptedSize = prompt("Matrix size");
+    let promptedSize = prompt("Matrix size", "16");
     matrix(promptedSize);
+}
+)
+// Button to clear the matrix
+
+const clearButton = document.querySelector(".clearButton");
+clearButton.addEventListener("click", () => {
+    container.innerHTML = "";
+    matrix(16);
 }
 )
 
@@ -26,14 +33,14 @@ function matrix(size) {
     container.innerHTML = ""; // Erase the container so a new matrix can be created from a blank space
     let matrixSize = size;
     matrixSize = matrixSize - 1;
-    let celSize = containerSize/size; // atomatic calculation of the cell (div) size depending on the matrix and container size
+    let celSize = containerSize / size; // atomatic calculation of the cell (div) size depending on the matrix and container size
     let rows = [];
     let cols = [];
 
     for (let i = 0; i <= matrixSize; i++) {
         rows[i] = [];  // create a column first as an empty array prepared to receive rows of divs
         cols[i] = document.createElement("div"); // create first div element of the column
-        cols[i].style.flexDirection = "column";  
+        cols[i].style.flexDirection = "column";
 
         for (let j = 0; j <= matrixSize; j++) {
             rows[i].push("") // creates a clumn "slot" so the rows can be placed 
@@ -46,7 +53,7 @@ function matrix(size) {
             // Event Listener
             rows[i][j].addEventListener("mouseover", (item) => {
                 item.target.style.backgroundColor = rndRGB();
-            rndRGB();
+                item.target.style.opacity = opacityIncrease();
             }
             )
 
@@ -60,15 +67,24 @@ function matrix(size) {
 // Change color randomly
 
 function rndRGB() {
-    let r = Math.floor(Math.random()*255);
-    let g = Math.floor(Math.random()*255);
-    let b = Math.floor(Math.random()*255);
+    let r = Math.floor(Math.random() * 255);
+    let g = Math.floor(Math.random() * 255);
+    let b = Math.floor(Math.random() * 255);
     let rgb = `rgb(${r},${g},${b})`
-return rgb
+    return rgb
 };
 
 
-matrix(8);
+let opacityVal = 0;
+function opacityIncrease() {
+    opacity = (((opacityVal++) % 11) / 10);
+    return `${opacity}`
+
+}
+
+
+
+matrix(16);
 
 
 
