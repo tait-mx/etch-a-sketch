@@ -1,4 +1,7 @@
 const container = document.querySelector("#container");
+let containerSize = 400;
+container.style.width = containerSize + "px";
+container.style.height = containerSize + "px";
 container.style.display = "flex";
 container.style.margin = "10px";
 
@@ -12,15 +15,14 @@ button.addEventListener("click", () => {
 
 
 
-let rows = [];
-let cols = [];
 
 function matrix(size) {
+    container.innerHTML = "";
     let matrixSize = size;
     matrixSize = matrixSize - 1;
-    let celSize = "10px";
-    rows = [];
-    cols = [];
+    let celSize = containerSize/size;
+    let rows = [];
+    let cols = [];
 
     for (let i = 0; i <= matrixSize; i++) {
         rows[i] = [];
@@ -30,9 +32,9 @@ function matrix(size) {
             rows[i].push("")
             rows[i][j] = document.createElement("div");
             rows[i][j].style.backgroundColor = "grey";
-            rows[i][j].style.width = celSize;
-            rows[i][j].style.height = celSize;
-            rows[i][j].style.margin = "1px";
+            rows[i][j].style.width = celSize + "px";
+            rows[i][j].style.height = celSize + "px";
+            rows[i][j].style.border = "1px solid white";
 
             rows[i][j].addEventListener("mouseover", (item) => item.target.style.backgroundColor = "black");
 
@@ -44,7 +46,7 @@ function matrix(size) {
 }
 
 
-matrix(16);
+matrix(8);
 
 
 
