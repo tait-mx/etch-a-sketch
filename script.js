@@ -1,46 +1,28 @@
 const container = document.querySelector("#container");
 container.style.display = "flex";
 
-let col = document.createElement("div");
-col.style.flexDirection = "column";
 
-let div1 = document.createElement("div");
-div1.style.backgroundColor = "grey";
-div1.style.width = "15px";
-div1.style.height = "15px";
-div1.style.margin = "1px";
+let matrixSize = 16;
+size = size - 1;
+let rows = [];
+let cols = [];
 
-let div2 = document.createElement("div");
-div2.style.backgroundColor = "grey";
-div2.style.width = "15px";
-div2.style.height = "15px";
-div1.style.margin = "1px";
-
-
-col.appendChild(div1);
-col.appendChild(div2);
-container.appendChild(col);
-
-let divs = [];
-divs.length = 16;
-let size = divs.length;
-
-/*
-function createDivs(array) {
-
-    for (let i = 0; i <= size; i++) {
-        divs[i] = document.createElement("div")
-        divs[i].classList.add("divsClass");
-        divs[i].style.backgroundColor = "grey";
-        divs[i].style.margin = "1px";
-        divs[i].style.width = "15px";
-        divs[i].style.height = "15px";
-        container.appendChild(divs[i]);
+for (let i = 0; i <= matrixSize; i++) {
+    rows[i] = [];
+    cols[i] = document.createElement("div");
+    cols[i].style.flexDirection = "column";
+    for (let j = 0; j <= matrixSize; j++) {
+        rows[i].push("")
+        rows[i][j] = document.createElement("div");
+        rows[i][j].style.backgroundColor = "grey";
+        rows[i][j].style.width = "15px";
+        rows[i][j].style.height = "15px";
+        rows[i][j].style.margin = "1px";
+        cols[i].appendChild(rows[i][j])
     }
-    console.log(array)
+
+    container.appendChild(cols[i]);
 }
 
-createDivs(divs);
-*/
-
+console.log(rows);
 
