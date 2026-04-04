@@ -43,6 +43,7 @@ function matrix(size) {
             rows[i][j].style.height = celSize + "px";
             rows[i][j].style.border = "1px solid white";
 
+            // Event Listener
             rows[i][j].addEventListener("mouseover", (item) => item.target.style.backgroundColor = "black");
 
             cols[i].appendChild(rows[i][j]) // puts the rows under the column parent
