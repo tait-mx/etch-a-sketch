@@ -1,9 +1,14 @@
+// Container creation and style
+// Contaians the divs matrix
+
 const container = document.querySelector("#container");
 let containerSize = 400;
 container.style.width = containerSize + "px";
 container.style.height = containerSize + "px";
 container.style.display = "flex";
 container.style.margin = "10px";
+
+// Button to change the matrix size
 
 const button = document.querySelector(".matrixSizeButton");
 button.addEventListener("click", () => {
@@ -14,23 +19,25 @@ button.addEventListener("click", () => {
 )
 
 
+//Function creates matrix
 
 
 function matrix(size) {
-    container.innerHTML = "";
+    container.innerHTML = ""; // Erase the container so a new matrix can be created from a blank space
     let matrixSize = size;
     matrixSize = matrixSize - 1;
-    let celSize = containerSize/size;
+    let celSize = containerSize/size; // atomatic calculation of the cell (div) size depending on the matrix and container size
     let rows = [];
     let cols = [];
 
     for (let i = 0; i <= matrixSize; i++) {
-        rows[i] = [];
-        cols[i] = document.createElement("div");
-        cols[i].style.flexDirection = "column";
+        rows[i] = [];  // create a column first as an empty array prepared to receive rows of divs
+        cols[i] = document.createElement("div"); // create first div element of the column
+        cols[i].style.flexDirection = "column";  
+
         for (let j = 0; j <= matrixSize; j++) {
-            rows[i].push("")
-            rows[i][j] = document.createElement("div");
+            rows[i].push("") // creates a clumn "slot" so the rows can be placed 
+            rows[i][j] = document.createElement("div"); // creates div element on each row
             rows[i][j].style.backgroundColor = "grey";
             rows[i][j].style.width = celSize + "px";
             rows[i][j].style.height = celSize + "px";
@@ -38,10 +45,10 @@ function matrix(size) {
 
             rows[i][j].addEventListener("mouseover", (item) => item.target.style.backgroundColor = "black");
 
-            cols[i].appendChild(rows[i][j])
+            cols[i].appendChild(rows[i][j]) // puts the rows under the column parent
         }
 
-        container.appendChild(cols[i]);
+        container.appendChild(cols[i]);  // puts the columns inside de container parent
     }
 }
 
