@@ -9,10 +9,10 @@ container.style.display = "flex";
 container.style.margin = "10px";
 
 // Button to change the matrix size
-
+let promptedSize = 16;
 const button = document.querySelector(".matrixSizeButton");
 button.addEventListener("click", () => {
-    let promptedSize = prompt("Matrix size", "16");
+     promptedSize = prompt("Matrix size", "16");
     matrix(promptedSize);
 }
 )
@@ -21,7 +21,7 @@ button.addEventListener("click", () => {
 const clearButton = document.querySelector(".clearButton");
 clearButton.addEventListener("click", () => {
     container.innerHTML = "";
-    matrix(16);
+    matrix(promptedSize);
 }
 )
 
